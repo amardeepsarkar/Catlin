@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catlin/C87/W5d/OneSidedExtension.lean — Lean source</title>
+<meta name="description" content="Catlin/C87/W5d/OneSidedExtension.lean — Lean source">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="../../../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="source" data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap hdr">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Catlin · Lean</span></a>
+<nav class="main-nav" aria-label="Main"><a href="../../../index.html">Home</a>
+<a href="../../../c84/index.html" title="Catlin 1984 &amp; Diederich–Fornæss 1978: Multitype and Boundary Systems">C84 &amp; DF78</a>
+<a href="../../../c87/index.html" title="Catlin 1983 &amp; Catlin 1987: Subelliptic Estimates for the ∂̄-Neumann Problem">C83 &amp; C87</a>
+<a href="../../../leaves/index.html" title="Foundational Leaves &amp; Support Library">Leaves &amp; Library</a>
+<a href="../../../lean/index.html" class="active">Lean source</a>
+<a href="https://github.com/amardeepsarkar/Catlin/blob/main/CHANGES_FROM_ORIGINAL.md" target="_blank" rel="noopener">Changes</a>
+<a href="https://github.com/amardeepsarkar/Catlin" target="_blank" rel="noopener">GitHub</a></nav>
+<div class="hdr-tools">
+<button class="search-btn" type="button" aria-label="Search (press /)" data-search-open><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-label">Search</span><kbd>/</kbd></button>
+<button class="theme-btn" type="button" aria-label="Toggle dark mode" data-theme-toggle><svg class="i-sun" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></g></svg><svg class="i-moon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 017.5 4.5a6.5 6.5 0 108 8z" fill="currentColor"/></svg></button>
+</div></div></header>
+<div class="search-overlay" hidden data-search-overlay><div class="search-box" role="dialog" aria-modal="true" aria-label="Search">
+<input type="search" placeholder="Search results, labels, milestones, titles, Lean names…" aria-label="Search" autocomplete="off" spellcheck="false" data-search-input>
+<ul class="search-results" role="listbox" data-search-results></ul>
+<p class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to navigate · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+</div></div>
+<main id="main" class="source-main">
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../index.html">Home</a></li><li><a href="../../../lean/index.html">Lean source</a></li><li aria-current="page">C87/W5d/OneSidedExtension.lean</li></ol></nav></div>
+<div class="wrap src-wrap">
+<header class="src-head"><h1><code>Catlin/C87/W5d/OneSidedExtension.lean</code></h1><p class="muted">Catlin.C87.W5d.OneSidedExtension · 23 lines · 1 mapped declaration</p></header>
+<pre class="code code-file"><code><span class="l" id="L1"><span class="kw">import</span> Catlin.C87.W5a.BoundaryChart</span><span class="l" id="L2"><span class="kw">import</span> Catlin.C87.W5d.OneSidedC2</span><span class="l" id="L3"></span><span class="l" id="L4"><span class="kw">set_option</span> autoImplicit false</span><span class="l" id="L5"></span><span class="l" id="L6"><span class="kw">open</span> <span class="ns">Catlin</span></span><span class="l" id="L7"></span><span class="l" id="L8"><span class="kw">namespace</span> <span class="ns">Catlin.C87</span></span><span class="l" id="L9"></span><span class="l" id="L10" data-end="21"><span class="badges"><a class="badge kind-lemma" href="../../../c87/r/pde-lem-W5-one-sided-extension.html" title="Lemma 18.2 — Local C^2 extension across the boundary (Hestenes reflection); source: Paper 10, Cor. 3.5">C83 &amp; C87 Lem 18.2</a></span><span class="d">/-- [<a class="lbl" href="../../../c87/r/pde-lem-W5-one-sided-extension.html" title="C83 &amp; C87 Lemma 18.2">pde:lem:W5-one-sided-extension</a>] Local `C^2` extension across `bΩ` via Hestenes reflection: every admissible boundary chart `𝒱 = (W, V, Φ, L)` at `z₀` shrinks to an admissible chart `𝒱^♭` at `z₀` depending only on `𝒱` with `W^♭ ⊆ W` and sharing `Φ, L` such that every `λ ∈ C^2_os(W ∩ Ω̄)` restricts to `C^2(W^♭ ∩ Ω̄)`. -/</span></span><span class="l" id="L11"><span class="kw">theorem</span> <span class="dn">oneSidedExtension</span> {n : ℕ} (S : <a href="../../../lean/C87/W5a/Setting.html#L29">Setting</a> n) {z₀ : <a href="../../../lean/Core/Basic.html#L26">Cn</a> n}</span><span class="l" id="L12">    (chart : <a href="../../../lean/C87/W5a/BoundaryChart.html#L36">BoundaryChart</a> S z₀) :</span><span class="l" id="L13">    ∃ chartFlat : <a href="../../../lean/C87/W5a/BoundaryChart.html#L36">BoundaryChart</a> S z₀,</span><span class="l" id="L14">      chartFlat.W ⊆ chart.W ∧</span><span class="l" id="L15">      chartFlat.Φ = chart.Φ ∧</span><span class="l" id="L16">      chartFlat.Φinv = chart.Φinv ∧</span><span class="l" id="L17">      chartFlat.L = chart.L ∧</span><span class="l" id="L18">      ∀ lam ∈ <a href="../../../lean/C87/W5d/OneSidedC2.html#L41">oneSidedC2</a> S.Ω chart.W,</span><span class="l" id="L19">        <a href="../../../lean/C87/W5a/SmoothUpToBoundary.html#L30">CkUpToBoundary</a> <span class="n">2</span> S.Ω chartFlat.W lam :=</span><span class="l" id="L20">  ⟨chart.shrinkForOneSidedC2, chart.shrinkForOneSidedC2_W_sub_W, <span class="tac">rfl</span>, <span class="tac">rfl</span>, <span class="tac">rfl</span>,</span><span class="l" id="L21">    <span class="kw">fun</span> _ hlam =&gt; chart.ckUpToBoundary_shrinkForOneSidedC2 hlam⟩</span><span class="l" id="L22"></span><span class="l" id="L23"><span class="kw">end</span> <span class="ns">Catlin.C87</span></span></code></pre>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p class="foot-papers">D. Catlin, Ann. of Math. 117 (1983), 120 (1984), 126 (1987); K. Diederich &amp; J. E. Fornæss, Ann. of Math. 107 (1978)</p>
+<p>Amar Deep Sarkar · Lean 4 formalization (release <code>v1.0.0</code>) · 0 <code>sorry</code> · 0 custom axioms · <a href="https://github.com/amardeepsarkar/Catlin">GitHub</a></p>
+</div></footer>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

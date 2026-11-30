@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remark 5.3 — C84 &amp; DF78</title>
+<meta name="description" content="Remark 5.3 — C84 &amp; DF78">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="../../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="result" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap hdr">
+<a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Catlin · Lean</span></a>
+<nav class="main-nav" aria-label="Main"><a href="../../index.html">Home</a>
+<a href="../../c84/index.html" title="Catlin 1984 &amp; Diederich–Fornæss 1978: Multitype and Boundary Systems" class="active">C84 &amp; DF78</a>
+<a href="../../c87/index.html" title="Catlin 1983 &amp; Catlin 1987: Subelliptic Estimates for the ∂̄-Neumann Problem">C83 &amp; C87</a>
+<a href="../../leaves/index.html" title="Foundational Leaves &amp; Support Library">Leaves &amp; Library</a>
+<a href="../../lean/index.html">Lean source</a>
+<a href="https://github.com/amardeepsarkar/Catlin/blob/main/CHANGES_FROM_ORIGINAL.md" target="_blank" rel="noopener">Changes</a>
+<a href="https://github.com/amardeepsarkar/Catlin" target="_blank" rel="noopener">GitHub</a></nav>
+<div class="hdr-tools">
+<button class="search-btn" type="button" aria-label="Search (press /)" data-search-open><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-label">Search</span><kbd>/</kbd></button>
+<button class="theme-btn" type="button" aria-label="Toggle dark mode" data-theme-toggle><svg class="i-sun" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></g></svg><svg class="i-moon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 017.5 4.5a6.5 6.5 0 108 8z" fill="currentColor"/></svg></button>
+</div></div></header>
+<div class="search-overlay" hidden data-search-overlay><div class="search-box" role="dialog" aria-modal="true" aria-label="Search">
+<input type="search" placeholder="Search results, labels, milestones, titles, Lean names…" aria-label="Search" autocomplete="off" spellcheck="false" data-search-input>
+<ul class="search-results" role="listbox" data-search-results></ul>
+<p class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to navigate · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+</div></div>
+<main id="main" class="result-main">
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../c84/index.html">C84 &amp; DF78</a></li><li><a href="../../c84/index.html#sec-5">§5 Catlin 1984, §§5–6: weighted maps, normalization, parameter families</a></li><li aria-current="page">Remark 5.3</li></ol></nav></div>
+<div class="wrap result-wrap">
+<header class="result-head">
+<h1><span class="h-kind">Remark</span> <span class="h-num">5.3</span></h1>
+<div class="meta"><span class="meta-item">Label <code>c84:aux:W2-rem-Kmaps</code></span> · <span class="pill">Milestone A</span></div>
+<div class="banner banner-info" role="note">Expository remark; not mapped to a separate Lean theorem or DAG node.</div>
+
+</header>
+<nav class="prevnext" aria-label="Previous and next result"><a class="pn pn-prev" href="../../c84/r/c84-def-K-maps.html"><span class="pn-dir">← Previous</span><span class="pn-t">Definition 5.2 · Weighted polynomial automorphisms (); source: Catlin 1984, p. 548</span></a><a class="pn pn-next" href="../../c84/r/c84-def-param-family.html"><span class="pn-dir">Next →</span><span class="pn-t">Definition 5.4 · Parameter families; source: Catlin 1984, pp. 552–554</span></a></nav>
+<div class="cols">
+<section class="col col-tex" aria-label="Mathematical statement and proof">
+<h2 class="col-h">Mathematical Statement &amp; Proof</h2>
+<div class="statement thm-remark style-definition"><p>Catlin defines <span class="km" role="math" aria-label="\mathcal H(\Lambda)"><span aria-hidden="true"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.00965em;">H</span><span class="mopen">(</span><span class="mord">Λ</span><span class="mclose">)</span></span></span></span></span></span> as the set of <em>biholomorphisms</em> <span class="km" role="math" aria-label="\Phi"><span aria-hidden="true"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Φ</span></span></span></span></span></span> of <span class="km" role="math" aria-label="\C^n"><span aria-hidden="true"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord"><span class="mord mathbb">C</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></span></span> satisfying (K1). A biholomorphism satisfies (K2). Conversely, Lemma <a class="ref" href="../../c84/r/c84-lem-5-1.html" title="Lemma 5.12: Catlin 1984, Lemma 5.1, p. 548" data-pop="pop-env-c84-lem-5-1">5.12</a>(ii) shows that every map satisfying (K1)–(K2) is a bijection of <span class="km" role="math" aria-label="\C^n"><span aria-hidden="true"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord"><span class="mord mathbb">C</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></span></span> whose inverse is again in <span class="km" role="math" aria-label="\Kmaps(\Lambda)"><span aria-hidden="true"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.01445em;">K</span><span class="mopen">(</span><span class="mord">Λ</span><span class="mclose">)</span></span></span></span></span></span>; so the two definitions agree. Since <span class="km" role="math" aria-label="1/\lambda_k>0"><span aria-hidden="true"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></span>, (K1) forces <span class="km" role="math" aria-label="\Phi(0)=0"><span aria-hidden="true"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Φ</span><span class="mopen">(</span><span class="mord">0</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></span>.</p></div>
+
+</section>
+<section class="col col-lean" aria-label="Lean formalization">
+<h2 class="col-h">Lean</h2>
+<p class="col-note">No separate Lean declaration for this expository remark.</p>
+</section>
+</div>
+<nav class="prevnext" aria-label="Previous and next result"><a class="pn pn-prev" href="../../c84/r/c84-def-K-maps.html"><span class="pn-dir">← Previous</span><span class="pn-t">Definition 5.2 · Weighted polynomial automorphisms (); source: Catlin 1984, p. 548</span></a><a class="pn pn-next" href="../../c84/r/c84-def-param-family.html"><span class="pn-dir">Next →</span><span class="pn-t">Definition 5.4 · Parameter families; source: Catlin 1984, pp. 552–554</span></a></nav>
+</div>
+<div hidden class="popsrc" id="pop-env-c84-lem-5-1"><strong>C84 &amp; DF78 Lemma 5.12</strong> <span class="pop-title">— Catlin 1984, Lemma 5.1, p. 548</span></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p class="foot-papers">D. Catlin, Ann. of Math. 117 (1983), 120 (1984), 126 (1987); K. Diederich &amp; J. E. Fornæss, Ann. of Math. 107 (1978)</p>
+<p>Amar Deep Sarkar · Lean 4 formalization (release <code>v1.0.0</code>) · 0 <code>sorry</code> · 0 custom axioms · <a href="https://github.com/amardeepsarkar/Catlin">GitHub</a></p>
+</div></footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catlin/Standard/FourierSobolev/KN/LocalBootstrap.lean — Lean source</title>
+<meta name="description" content="Catlin/Standard/FourierSobolev/KN/LocalBootstrap.lean — Lean source">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="../../../../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="source" data-root="../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap hdr">
+<a class="brand" href="../../../../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Catlin · Lean</span></a>
+<nav class="main-nav" aria-label="Main"><a href="../../../../index.html">Home</a>
+<a href="../../../../c84/index.html" title="Catlin 1984 &amp; Diederich–Fornæss 1978: Multitype and Boundary Systems">C84 &amp; DF78</a>
+<a href="../../../../c87/index.html" title="Catlin 1983 &amp; Catlin 1987: Subelliptic Estimates for the ∂̄-Neumann Problem">C83 &amp; C87</a>
+<a href="../../../../leaves/index.html" title="Foundational Leaves &amp; Support Library">Leaves &amp; Library</a>
+<a href="../../../../lean/index.html" class="active">Lean source</a>
+<a href="https://github.com/amardeepsarkar/Catlin/blob/main/CHANGES_FROM_ORIGINAL.md" target="_blank" rel="noopener">Changes</a>
+<a href="https://github.com/amardeepsarkar/Catlin" target="_blank" rel="noopener">GitHub</a></nav>
+<div class="hdr-tools">
+<button class="search-btn" type="button" aria-label="Search (press /)" data-search-open><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-label">Search</span><kbd>/</kbd></button>
+<button class="theme-btn" type="button" aria-label="Toggle dark mode" data-theme-toggle><svg class="i-sun" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></g></svg><svg class="i-moon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 017.5 4.5a6.5 6.5 0 108 8z" fill="currentColor"/></svg></button>
+</div></div></header>
+<div class="search-overlay" hidden data-search-overlay><div class="search-box" role="dialog" aria-modal="true" aria-label="Search">
+<input type="search" placeholder="Search results, labels, milestones, titles, Lean names…" aria-label="Search" autocomplete="off" spellcheck="false" data-search-input>
+<ul class="search-results" role="listbox" data-search-results></ul>
+<p class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to navigate · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+</div></div>
+<main id="main" class="source-main">
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../../index.html">Home</a></li><li><a href="../../../../lean/index.html">Lean source</a></li><li aria-current="page">Standard/FourierSobolev/KN/LocalBootstrap.lean</li></ol></nav></div>
+<div class="wrap src-wrap">
+<header class="src-head"><h1><code>Catlin/Standard/FourierSobolev/KN/LocalBootstrap.lean</code></h1><p class="muted">Catlin.Standard.FourierSobolev.KN.LocalBootstrap · 42 lines</p><p class="src-desc"># Catlin.Standard.FourierSobolev.KN.LocalBootstrap Full Kohn–Nirenberg local pseudolocal regularity theorem (`pf-p10-kn-localBootstrap`), matching the exact target signature of `Catlin.Cited.w9KohnNirenberg`…</p></header>
+<pre class="code code-file"><code><span class="l" id="L1"><span class="kw">import</span> Mathlib</span><span class="l" id="L2"><span class="kw">import</span> Catlin.Standard.FourierSobolev.W9KohnNirenberg</span><span class="l" id="L3"><span class="kw">import</span> Catlin.C83.W9a.Subelliptic</span><span class="l" id="L4"><span class="kw">import</span> Catlin.Standard.FourierSobolev.KN.InteriorElliptic</span><span class="l" id="L5"><span class="kw">import</span> Catlin.Standard.FourierSobolev.KN.SubellipticGain</span><span class="l" id="L6"></span><span class="l" id="L7"><span class="d">/-!</span></span><span class="l" id="L8"><span class="d"># Catlin.Standard.FourierSobolev.KN.LocalBootstrap</span></span><span class="l" id="L9"></span><span class="l" id="L10"><span class="d">Full Kohn–Nirenberg local pseudolocal regularity theorem (`pf-p10-kn-localBootstrap`),</span></span><span class="l" id="L11"><span class="d">matching the exact target signature of <a href="../../../../lean/Cited/W9KohnNirenberg.html#L41">`Catlin.Cited.w9KohnNirenberg`</a> (`rm-w9KohnNirenberg`).</span></span><span class="l" id="L12"><span class="d">-/</span></span><span class="l" id="L13"></span><span class="l" id="L14"><span class="kw">set_option</span> autoImplicit false</span><span class="l" id="L15"></span><span class="l" id="L16"><span class="kw">open</span> <span class="ns">Catlin</span></span><span class="l" id="L17"></span><span class="l" id="L18"><span class="kw">namespace</span> <span class="ns">Catlin.Standard.FourierSobolev.KN.LocalBootstrap</span></span><span class="l" id="L19"></span><span class="l" id="L20"><span class="kw">open</span> <span class="ns">Catlin.Standard.FourierSobolev.W9KohnNirenberg</span></span><span class="l" id="L21"></span><span class="l" id="L22" data-end="40"><span class="d">/-- **Exit theorem (`pf-p10-kn-localBootstrap`)**: full local pseudolocal regularity boost</span></span><span class="l" id="L23"><span class="d">`MemHsFormOn S.Ω s (ζ₁ • α) → MemHsFormOn S.Ω (s + 2 * ε) (ζ • W)` under `SubellipticOnOpen`,</span></span><span class="l" id="L24"><span class="d">matching <a href="../../../../lean/Cited/W9KohnNirenberg.html#L41">`Catlin.Cited.w9KohnNirenberg`</a> verbatim. -/</span></span><span class="l" id="L25"><span class="kw">theorem</span> <span class="dn">kohn_nirenberg_full</span> {n p q : ℕ} (S : <a href="../../../../lean/C83/W9a/Setting.html#L50">C83.W9.Setting</a> n)</span><span class="l" id="L26">    (sys : <a href="../../../../lean/C83/W9a/AdmissibleSystem.html#L348">C83.W9.AdmissibleSystem</a> S) {U : Set (<a href="../../../../lean/Core/Basic.html#L26">Cn</a> n)} {ε C : ℝ}</span><span class="l" id="L27">    (hsub : <a href="../../../../lean/C83/W9a/Subelliptic.html#L239">C83.W9.SubellipticOnOpen</a> S sys U p q ε C)</span><span class="l" id="L28">    {α W : <a href="../../../../lean/Core/Forms.html#L108">PQForm</a> n p q}</span><span class="l" id="L29">    (hα : <a href="../../../../lean/C83/W9a/Setting.html#L863">C83.W9.MemL2Form</a> S α)</span><span class="l" id="L30">    (hW : W ∈ <a href="../../../../lean/C83/W9a/Setting.html#L954">C83.W9.DomQ</a> S p q)</span><span class="l" id="L31">    (hQ1 : ∀ ϕ ∈ <a href="../../../../lean/C83/W9a/Setting.html#L954">C83.W9.DomQ</a> S p q, S.Q1 W ϕ = S.l2Inner α ϕ)</span><span class="l" id="L32">    {ζ ζ₁ : <a href="../../../../lean/Core/Basic.html#L26">Cn</a> n → ℂ}</span><span class="l" id="L33">    (hζ : <a href="../../../../lean/C87/W5a/DbarNeumann.html#L29">C87.IsTestFnOn</a> U ζ)</span><span class="l" id="L34">    (hζ₁ : <a href="../../../../lean/C87/W5a/DbarNeumann.html#L29">C87.IsTestFnOn</a> U ζ₁)</span><span class="l" id="L35">    (hζ_eq : ∀ z ∈ tsupport ζ, ζ₁ z = <span class="n">1</span>)</span><span class="l" id="L36">    {s : ℝ} (hs : <span class="n">0</span> ≤ s)</span><span class="l" id="L37">    (hα_hs : <a href="../../../../lean/Standard/FourierSobolev/W9KohnNirenberg.html#L47">MemHsFormOn</a> S.Ω s (<span class="kw">fun</span> z =&gt; ζ₁ z • α z)) :</span><span class="l" id="L38">    <a href="../../../../lean/Standard/FourierSobolev/W9KohnNirenberg.html#L47">MemHsFormOn</a> S.Ω (s + <span class="n">2</span> * ε) (<span class="kw">fun</span> z =&gt; ζ z • W z) :=</span><span class="l" id="L39">  <a href="../../../../lean/Standard/FourierSobolev/KN/SubellipticGain.html#L5034">Catlin.Standard.FourierSobolev.KN.SubellipticGain.single_step_two_eps_gain</a></span><span class="l" id="L40">    S sys hsub hα hW hQ1 hζ hζ₁ hζ_eq hs hα_hs</span><span class="l" id="L41"></span><span class="l" id="L42"><span class="kw">end</span> <span class="ns">Catlin.Standard.FourierSobolev.KN.LocalBootstrap</span></span></code></pre>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p class="foot-papers">D. Catlin, Ann. of Math. 117 (1983), 120 (1984), 126 (1987); K. Diederich &amp; J. E. Fornæss, Ann. of Math. 107 (1978)</p>
+<p>Amar Deep Sarkar · Lean 4 formalization (release <code>v1.0.0</code>) · 0 <code>sorry</code> · 0 custom axioms · <a href="https://github.com/amardeepsarkar/Catlin">GitHub</a></p>
+</div></footer>
+<script src="../../../../assets/app.js"></script>
+</body>
+</html>

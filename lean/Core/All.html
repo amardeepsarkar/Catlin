@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catlin/Core/All.lean — Lean source</title>
+<meta name="description" content="Catlin/Core/All.lean — Lean source">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="../../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="source" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap hdr">
+<a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Catlin · Lean</span></a>
+<nav class="main-nav" aria-label="Main"><a href="../../index.html">Home</a>
+<a href="../../c84/index.html" title="Catlin 1984 &amp; Diederich–Fornæss 1978: Multitype and Boundary Systems">C84 &amp; DF78</a>
+<a href="../../c87/index.html" title="Catlin 1983 &amp; Catlin 1987: Subelliptic Estimates for the ∂̄-Neumann Problem">C83 &amp; C87</a>
+<a href="../../leaves/index.html" title="Foundational Leaves &amp; Support Library">Leaves &amp; Library</a>
+<a href="../../lean/index.html" class="active">Lean source</a>
+<a href="https://github.com/amardeepsarkar/Catlin/blob/main/CHANGES_FROM_ORIGINAL.md" target="_blank" rel="noopener">Changes</a>
+<a href="https://github.com/amardeepsarkar/Catlin" target="_blank" rel="noopener">GitHub</a></nav>
+<div class="hdr-tools">
+<button class="search-btn" type="button" aria-label="Search (press /)" data-search-open><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-label">Search</span><kbd>/</kbd></button>
+<button class="theme-btn" type="button" aria-label="Toggle dark mode" data-theme-toggle><svg class="i-sun" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></g></svg><svg class="i-moon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 017.5 4.5a6.5 6.5 0 108 8z" fill="currentColor"/></svg></button>
+</div></div></header>
+<div class="search-overlay" hidden data-search-overlay><div class="search-box" role="dialog" aria-modal="true" aria-label="Search">
+<input type="search" placeholder="Search results, labels, milestones, titles, Lean names…" aria-label="Search" autocomplete="off" spellcheck="false" data-search-input>
+<ul class="search-results" role="listbox" data-search-results></ul>
+<p class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to navigate · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+</div></div>
+<main id="main" class="source-main">
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../lean/index.html">Lean source</a></li><li aria-current="page">Core/All.lean</li></ol></nav></div>
+<div class="wrap src-wrap">
+<header class="src-head"><h1><code>Catlin/Core/All.lean</code></h1><p class="muted">Catlin.Core.All · 14 lines</p><p class="src-desc"># Catlin.Core.All Imports every file of the core layer (`Catlin/Core/`).</p></header>
+<pre class="code code-file"><code><span class="l" id="L1"><span class="kw">import</span> Catlin.Core.Basic</span><span class="l" id="L2"><span class="kw">import</span> Catlin.Core.Wirtinger</span><span class="l" id="L3"><span class="kw">import</span> Catlin.Core.VectorField</span><span class="l" id="L4"><span class="kw">import</span> Catlin.Core.Poly</span><span class="l" id="L5"><span class="kw">import</span> Catlin.Core.Hermitian</span><span class="l" id="L6"><span class="kw">import</span> Catlin.Core.Domain</span><span class="l" id="L7"><span class="kw">import</span> Catlin.Core.Forms</span><span class="l" id="L8"><span class="kw">import</span> Catlin.Core.Param</span><span class="l" id="L9"></span><span class="l" id="L10"><span class="d">/-!</span></span><span class="l" id="L11"><span class="d"># Catlin.Core.All</span></span><span class="l" id="L12"></span><span class="l" id="L13"><span class="d">Imports every file of the core layer (`Catlin/Core/`).</span></span><span class="l" id="L14"><span class="d">-/</span></span></code></pre>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p class="foot-papers">D. Catlin, Ann. of Math. 117 (1983), 120 (1984), 126 (1987); K. Diederich &amp; J. E. Fornæss, Ann. of Math. 107 (1978)</p>
+<p>Amar Deep Sarkar · Lean 4 formalization (release <code>v1.0.0</code>) · 0 <code>sorry</code> · 0 custom axioms · <a href="https://github.com/amardeepsarkar/Catlin">GitHub</a></p>
+</div></footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
