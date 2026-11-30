@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this formalization or accompanying report, please cite it as below."
+type: software
+title: "Catlin: Axiom-Free Lean 4 Formalization of Catlin's Subelliptic Estimates for the d-bar-Neumann Problem"
+authors:
+  - family-names: "Sarkar"
+    given-names: "Amar Deep"
+version: "1.0.0"
+date-released: "2026-11-28"
+license: "Apache-2.0"
+repository-code: "https://github.com/amardeepsarkar/Catlin"
+url: "https://amardeepsarkar.github.io/Catlin/"
+keywords:
+  - "several complex variables"
+  - "dbar-Neumann problem"
+  - "subelliptic estimates"
+  - "finite type"
+  - "multitype"
+  - "pseudoconvex domains"
+  - "Lean 4"
+  - "formalization"
