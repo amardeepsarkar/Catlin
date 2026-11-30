@@ -50,7 +50,7 @@ If a smoothly bounded pseudoconvex domain admits a normalized family of complex 
 
 ## Summary of Changes and Repairs to the Original Papers
 
-Formalization in Lean 4 did **not** weaken any headline theorem, but uncovered **51 errata** in Catlin (1984, 1987) — including **6 printed intermediate statements whose failure is formally proved as counterexample theorems in Lean** — together with new replacement constructions and complete proofs of omitted or cited pillars:
+Formalization in Lean 4 did **not** weaken the 1987 or 1984 headline theorems (Catlin 1983, Theorem 3 is formalized under global smoothness and Levi pseudoconvexity hypotheses; see [`CHANGES_FROM_ORIGINAL.md`](CHANGES_FROM_ORIGINAL.md#1-headline-theorems)), and uncovered **51 errata** in Catlin (1984, 1987) — including **6 printed intermediate statements whose failure is formally proved as counterexample theorems in Lean** — together with new replacement constructions and complete proofs of omitted or cited pillars:
 
 | Printed Statement (Original Paper) | Formalized Counterexample Witness | Repaired Replacement in Lean 4 |
 |---|---|---|
