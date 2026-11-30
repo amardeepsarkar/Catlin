@@ -9,14 +9,15 @@ This document summarizes every mathematical change, explicit counterexample, rep
 
 ---
 
-## 1. Headline Theorems: Zero Weakening
+## 1. Headline Theorems
 
-None of the repairs weaken any headline theorem. Every repair either supplies a genuinely missing intermediate hypothesis already satisfied by all callers, proves a counterexample showing why a printed intermediate claim is false, or constructs a new replacement mechanism delivering the exact conclusion needed downstream.
+None of the repairs weaken the 1987 or 1984 headline theorems. Catlin (1983), Theorem 3 is formalized under stronger domain hypotheses than the paper states (see its row below); that version is all that the 1987 theorems use. Every repair either supplies a genuinely missing intermediate hypothesis already satisfied by all callers, proves a counterexample showing why a printed intermediate claim is false, or constructs a new replacement mechanism delivering the exact conclusion needed downstream.
 
 | Headline Result | Original Paper | Formalized Lean 4 Theorem | Difference from Original Statement |
 |---|---|---|---|
-| **Catlin (1987), Thm 1.1** | Equivalent finiteness of $D_q(z_0)$ and local subellipticity for $(p,q)$-forms; remark claims $\varepsilon \ge D_q^{-2A}$ | [`Catlin.C87.thm11`](Catlin/C87/W8c/Thm11.lean) | Both directions preserved verbatim for all $n \ge 1, 0 \le p \le n, 1 \le q \le n$. Catlin's printed $\varepsilon \ge D_q^{-2A}$ remark is replaced by the verified explicit lower bound $\varepsilon_{W8} = \frac{1}{6 T^{2n(\|\Gamma(T)\|-d-1)}} > 0$ ([`ExplicitEpsilon.lean`](Catlin/C87/W8c/ExplicitEpsilon.lean)). |
-| **Catlin (1987), Thm 3.3 & Catlin (1983), Thm 3** | Sharp necessity bound $\varepsilon \le 1/D_q(z_0)$ and $\varepsilon \le 1/\eta$ | [`Catlin.C87.thm33`](Catlin/C87/W6b/Thm33.lean), [`Catlin.C83.thm3`](Catlin/C83/W9c/Thm3.lean) | Preserved in full generality without weakening; Catlin (1983) Thm 3 is proved from scratch. |
+| **Catlin (1987), Thm 1.1** | Equivalent finiteness of $D_q(z_0)$ and local subellipticity for $(p,q)$-forms; remark claims $\varepsilon \ge D_q(z_0)^{-n^2 A}$ with $A = D_q(z_0)^{n^2}$ | [`Catlin.C87.thm11`](Catlin/C87/W8c/Thm11.lean) | Both directions preserved verbatim for all $n \ge 1, 0 \le p \le n, 1 \le q \le n$. Catlin's printed remark $\varepsilon \ge D_q(z_0)^{-n^2 A}$, $A = D_q(z_0)^{n^2}$, is replaced by the verified explicit lower bound $\varepsilon_{W8} = \frac{1}{6 T^{2n(\|\Gamma(T)\|-d-1)}} > 0$ ([`ExplicitEpsilon.lean`](Catlin/C87/W8c/ExplicitEpsilon.lean)). |
+| **Catlin (1987), Thm 3.3** | Sharp necessity bound $\varepsilon \le 1/D_q(z_0)$ | [`Catlin.C87.thm33`](Catlin/C87/W6b/Thm33.lean) | Preserved without weakening, under the paper's hypotheses (smoothly bounded pseudoconvex $\Omega$). |
+| **Catlin (1983), Thm 3** | Necessity bound $\varepsilon \le 1/\eta$ on a bounded domain whose boundary is smooth and pseudoconvex near $z_0$ | [`Catlin.C83.thm3`](Catlin/C83/W9c/Thm3.lean) | Same conclusion, proved from scratch, under stronger hypotheses: [`W9.Setting`](Catlin/C83/W9a/Setting.lean) requires $b\Omega$ smooth and Levi pseudoconvex **everywhere** (only the defining function $r$ is local), and [`W9.NormalizedFamily`](Catlin/C83/W9a/NormalizedFamily.lean) assumes (F3) $g_\sigma(0) \to z_0$, which the paper obtains by passing to a subfamily in its proof. The localization from the paper's local hypotheses to this global setting is not formalized. This version suffices for its only use, in Catlin (1987), Thm 3.3. |
 | **Catlin (1984), Main Theorem** | Clauses (1)–(4) for multitype $\mathcal{M}(z)$ and $\Delta_q(b\Omega, z_0)$ | [`Catlin.C84.mainTheoremProof`](Catlin/C84/W4a/MainTheoremProof.lean) | All four clauses preserved verbatim (`Catlin/C84/W1a/MainTheorem.lean`). |
 
 ---
